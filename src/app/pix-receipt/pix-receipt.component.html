@@ -1,0 +1,72 @@
+<article aria-labelledby="pix-receipt-title">
+  <header>
+    <span class="material-symbols-outlined" aria-hidden="true">check</span>
+    <h1 #heading id="pix-receipt-title" tabindex="-1">
+      @if (scheduledDate()) {
+        Transferência Pix Agendada com Sucesso
+      } @else {
+        Transferência Pix Realizada com Sucesso
+      }
+    </h1>
+    @if (scheduledDate()) {
+      <p>O valor será enviado para a conta de destino na data agendada.</p>
+    } @else {
+      <p>O valor foi enviado instantaneamente para a conta de destino.</p>
+    }
+  </header>
+
+  <p class="amount">
+    <span>{{ scheduledDate() ? 'Valor Agendado' : 'Valor Transferido' }}</span>
+    <strong>{{ formattedAmount() }}</strong>
+  </p>
+
+  <dl>
+    @if (recipientName(); as recipientName) {
+      <div>
+        <dt>Favorecido / Recebedor</dt>
+        <dd>{{ recipientName }}</dd>
+      </div>
+    }
+    @if (institution(); as institution) {
+      <div>
+        <dt>Instituição</dt>
+        <dd>{{ institution }}</dd>
+      </div>
+    }
+    @if (pixKey(); as pixKey) {
+      <div>
+        <dt>Chave Pix</dt>
+        <dd>{{ pixKey }}</dd>
+      </div>
+    }
+    @if (scheduledDate(); as scheduledDate) {
+      <div>
+        <dt>Data de Agendamento</dt>
+        <dd>
+          <time [attr.datetime]="scheduledDate">{{ formattedScheduledDate() }}</time>
+        </dd>
+      </div>
+    }
+    @if (completedAt(); as completedAt) {
+      <div>
+        <dt>Data e Hora</dt>
+        <dd>
+          <time [attr.datetime]="completedAt.toISOString()">{{ formattedDate() }}</time>
+        </dd>
+      </div>
+    }
+    @if (transactionId(); as transactionId) {
+      <div>
+        <dt>ID da Transação / E2E</dt>
+        <dd>
+          <code>{{ transactionId }}</code>
+        </dd>
+      </div>
+    }
+  </dl>
+
+  <button type="button" (click)="back.emit()">
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+    Voltar ao Início
+  </button>
+</article>
