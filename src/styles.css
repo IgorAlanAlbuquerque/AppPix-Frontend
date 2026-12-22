@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+@import '@material-symbols/font-400/outlined.css';
 
 :root {
   /* Tema: segue o sistema; force com color-scheme: light | dark */
