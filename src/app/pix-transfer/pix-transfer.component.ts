@@ -1,5 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { FormField, FormRoot, form, min, required } from '@angular/forms/signals';
+import { ErrorModal } from '../error-modal/error-modal.component';
+import { PixReceiptComponent } from '../pix-receipt/pix-receipt.component';
+
+/** Valor máximo, em reais, de um Pix sem aprovação do gerente. */
+const APPROVAL_FREE_LIMIT = 5000;
 
 interface PixTransfer {
   pixKey: string;
@@ -7,20 +12,26 @@ interface PixTransfer {
   scheduledDate: string;
 }
 
+const EMPTY_TRANSFER: PixTransfer = { pixKey: '', amount: null, scheduledDate: '' };
+
 @Component({
   selector: 'app-pix-transfer',
-  imports: [FormField, FormRoot],
+  imports: [ErrorModal, FormField, FormRoot, PixReceiptComponent],
   styleUrl: './pix-transfer.component.css',
   templateUrl: './pix-transfer.component.html',
 })
 export class PixTransferComponent {
-  protected readonly transfer = signal<PixTransfer>({
-    pixKey: '',
-    amount: null,
-    scheduledDate: '',
-  });
+  private readonly injector = inject(Injector);
 
+  protected readonly transfer = signal<PixTransfer>(EMPTY_TRANSFER);
+
+  /** Transferência confirmada; enquanto definida, o comprovante substitui o formulário. */
   protected readonly confirmed = signal<PixTransfer | null>(null);
+
+  protected readonly exceedsLimit = computed(
+    () => (this.transfer().amount ?? 0) > APPROVAL_FREE_LIMIT,
+  );
+  protected readonly limitModalOpen = signal(false);
 
   protected readonly transferForm = form(
     this.transfer,
@@ -32,13 +43,28 @@ export class PixTransferComponent {
     },
     {
       submission: {
-        // TODO: enviar para a API quando o backend estiver disponível.
-        action: async () => this.confirmed.set(this.transfer()),
+        action: async () => {
+          if (this.exceedsLimit()) {
+            this.limitModalOpen.set(true);
+            return;
+          }
+          // TODO: enviar para a API quando o backend estiver disponível.
+          this.confirmed.set(this.transfer());
+        },
         onInvalid: (field) => {
-          this.confirmed.set(null);
           field().errorSummary()[0]?.fieldTree().focusBoundControl();
         },
       },
     },
   );
+
+  protected startNewTransfer(): void {
+    this.transferForm().reset(EMPTY_TRANSFER);
+    this.confirmed.set(null);
+    // O campo só volta a existir no DOM após a próxima renderização.
+    afterNextRender(
+      { write: () => this.transferForm.pixKey().focusBoundControl() },
+      { injector: this.injector },
+    );
+  }
 }
