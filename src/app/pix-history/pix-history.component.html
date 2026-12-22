@@ -1,0 +1,62 @@
+<article aria-labelledby="pix-history-title">
+  <header>
+    <div class="toolbar">
+      <a class="icon-button" routerLink="/" aria-label="Voltar">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back_ios_new</span>
+      </a>
+      <button
+        class="icon-button"
+        type="button"
+        aria-label="Mais opções"
+        (click)="moreOptions.emit()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+      </button>
+    </div>
+    <h1 id="pix-history-title">Extrato Pix</h1>
+    <p>Confira suas últimas movimentações</p>
+  </header>
+
+  <section aria-labelledby="pix-history-recent">
+    <h2 id="pix-history-recent">Recentes</h2>
+
+    <ul role="list">
+      @for (item of items(); track item.id) {
+        <li [class]="item.type">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <time [attr.datetime]="item.date">{{ item.formattedDate }}</time>
+          </div>
+          <strong>{{ item.formattedAmount }}</strong>
+        </li>
+      } @empty {
+        <li>Nenhuma movimentação encontrada.</li>
+      }
+    </ul>
+
+    <button class="report" type="button" (click)="generateReport.emit()">
+      Gerar Novo Relatório
+    </button>
+  </section>
+
+  <nav aria-label="Navegação inferior">
+    <a class="highlight" routerLink="/">
+      <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      Início
+    </a>
+    <a routerLink="/extrato" aria-current="page">
+      <span class="material-symbols-outlined" aria-hidden="true">leaderboard</span>
+      Extrato
+    </a>
+    <!-- Sem rota ainda: trocar por routerLink quando as telas existirem. -->
+    <a role="link" aria-disabled="true">
+      <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+      Cartões
+    </a>
+    <a role="link" aria-disabled="true">
+      <span class="material-symbols-outlined" aria-hidden="true">person</span>
+      Perfil
+    </a>
+  </nav>
+</article>

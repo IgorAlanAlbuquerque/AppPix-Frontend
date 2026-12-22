@@ -1,0 +1,206 @@
+/* Cores do Figma sem token próprio são derivadas dos tokens globais. */
+:host {
+  --history-surface: light-dark(var(--color-on-primary), var(--color-surface));
+  --history-muted: color-mix(in srgb, var(--color-text) 72%, transparent);
+  --history-divider: color-mix(in srgb, var(--color-border) 20%, transparent);
+  /* Matiz do accent, escurecido no tema claro para atingir contraste AA. */
+  --history-success: light-dark(oklch(from var(--color-accent) 0.52 0.12 h), var(--color-accent));
+
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+}
+
+article {
+  width: 100%;
+  max-width: 28rem;
+  border-radius: var(--spacing-lg);
+  background: var(--history-surface);
+  box-shadow: 0 var(--spacing-md) var(--spacing-xl)
+    color-mix(in srgb, var(--color-primary) 25%, transparent);
+  overflow: hidden;
+}
+
+header {
+  padding: calc(var(--spacing-unit) * 12) var(--spacing-lg) var(--spacing-xl);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 calc(var(--spacing-sm) * -1) var(--spacing-md);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing-unit) * 10);
+  height: calc(var(--spacing-unit) * 10);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: color-mix(in srgb, var(--color-on-primary) 10%, transparent);
+}
+
+h1 {
+  margin: 0 0 var(--spacing-unit);
+  font-size: 1.5rem;
+  line-height: calc(4 / 3);
+}
+
+header p {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-on-primary) 65%, transparent);
+  font-size: 0.875rem;
+  line-height: calc(10 / 7);
+}
+
+section {
+  padding: var(--spacing-lg);
+}
+
+h2 {
+  margin: 0 0 var(--spacing-lg);
+  color: var(--history-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: calc(4 / 3);
+  text-transform: uppercase;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--spacing-xl);
+  padding: 0;
+  list-style: none;
+}
+
+/* Os 24px laterais da especificação vêm da section, para a divisória ficar recuada. */
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing-unit) * 3);
+  padding-block: var(--spacing-md);
+}
+
+li:not(:last-child) {
+  border-block-end: 1px solid var(--history-divider);
+}
+
+li .material-symbols-outlined {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--spacing-unit) * 10);
+  height: calc(var(--spacing-unit) * 10);
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.received .material-symbols-outlined {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.payment .material-symbols-outlined {
+  background: color-mix(in srgb, var(--color-error) 12%, transparent);
+}
+
+.received :is(.material-symbols-outlined, strong) {
+  color: var(--history-success);
+}
+
+.payment :is(.material-symbols-outlined, strong) {
+  color: var(--color-error-text);
+}
+
+/* Em telas muito estreitas, o valor desce para a linha de baixo. */
+li div {
+  flex: 1 1 8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+time {
+  display: block;
+  color: var(--history-muted);
+  font-size: 0.75rem;
+  line-height: calc(4 / 3);
+}
+
+strong {
+  margin-inline-start: auto;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.report {
+  width: 100%;
+  min-height: calc(var(--spacing-unit) * 13);
+  border: 0;
+  border-radius: var(--spacing-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report:hover {
+  background: color-mix(in srgb, var(--color-primary) 88%, var(--color-on-primary));
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-block-start: 1px solid var(--history-divider);
+}
+
+nav a {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-unit);
+  border-radius: var(--spacing-unit);
+  color: var(--history-muted);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+nav a[href]:hover,
+nav .highlight {
+  color: var(--color-text);
+}
+
+nav .highlight {
+  font-weight: 700;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+header :is(a, button):focus-visible {
+  outline-color: var(--color-accent);
+}
