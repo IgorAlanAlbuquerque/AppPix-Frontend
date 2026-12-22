@@ -1,0 +1,12 @@
+<dialog
+  #dialog
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="error-modal-title"
+  aria-describedby="error-modal-message"
+  (close)="closed.emit()"
+>
+  <h2 id="error-modal-title">{{ title() }}</h2>
+  <p id="error-modal-message">{{ message() }}</p>
+  <button type="button" (click)="dialog.close()">Fechar</button>
+</dialog>
