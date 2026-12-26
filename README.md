@@ -1,59 +1,83 @@
 # PixApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Projeto de estudo sobre o uso de **LLMs para gerar interfaces** a partir de três tipos de entrada: requisitos em Markdown, código exportado do Google Stitch e layouts do Figma.
 
-## Development server
+O resultado é um front-end em Angular que simula um fluxo de Pix, com transferência, comprovante e extrato. Foi desenvolvido no módulo de UI/UX da UniPDS.
 
-To start a local development server, run:
+> **Este não é um produto real.** Não há backend: os dados do extrato são fictícios e nenhuma transferência é realizada.
+
+## O que o projeto explora
+
+Cada parte da interface nasceu de um tipo diferente de entrada. Os prompts e as referências estão no repositório, para que seja possível comparar o que foi pedido com o que foi gerado.
+
+| Origem                  | Entrada                                                                                        | Prompt                                                            | Resultado                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Briefing em texto       | [branding-briefing.txt](briefing/branding-briefing.txt)                                        | [design-tokens-generator.md](prompt/design-tokens-generator.md)   | Design tokens em [styles.css](src/styles.css)                                              |
+| Requisitos em Markdown  | O próprio prompt                                                                               | [a11y-component-generator.md](prompt/a11y-component-generator.md) | [Formulário de transferência](src/app/pix-transfer) e [modal de erro](src/app/error-modal) |
+| Código do Google Stitch | [code.html](modelo/code.html), [DESIGN.md](modelo/DESIGN.md) e [screen.png](modelo/screen.png) | [stitch-code-refactor.md](prompt/stitch-code-refactor.md)         | [Comprovante](src/app/pix-receipt)                                                         |
+| Figma                   | [extrato-pix.png](imagem/extrato-pix.png) e [figma-specs.txt](briefing/figma-specs.txt)        | [figma-to-angular.md](prompt/figma-to-angular.md)                 | [Extrato](src/app/pix-history)                                                             |
+
+Algumas diretrizes orientam todo o projeto, para que telas de origens diferentes pareçam parte do mesmo produto:
+
+- **Design tokens:** os componentes usam as variáveis de `styles.css` em vez de cores fixas, mesmo quando a referência traz outra paleta.
+- **Acessibilidade:** HTML semântico, WAI-ARIA, navegação por teclado e gerenciamento de foco.
+- **Angular moderno:** componentes standalone, Signals e o novo control flow (`@if`, `@for`).
+
+### Referências de design
+
+| Comprovante (Google Stitch)                                                                    | Extrato (Figma)                                                                               |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ![Comprovante de transferência Pix em tema escuro, gerado no Google Stitch](modelo/screen.png) | ![Extrato Pix com a lista de movimentações recentes, criado no Figma](imagem/extrato-pix.png) |
+
+Estas imagens são as entradas fornecidas à LLM, não capturas do aplicativo.
+
+## Funcionalidades
+
+- **Transferência (`/`):** formulário com chave Pix, valor e data de agendamento, com validação e mensagens de erro acessíveis.
+- **Limite de valor:** transferências acima de R$ 5.000,00 abrem um modal informando que é necessária a aprovação do gerente.
+- **Comprovante:** substitui o formulário após a confirmação.
+- **Extrato (`/extrato`):** lista de movimentações recebidas, enviadas e pagas.
+- **Temas claro e escuro:** seguem a preferência do sistema.
+
+## Tecnologias
+
+- [Angular 22](https://angular.dev), com Signal Forms
+- TypeScript
+- CSS puro com custom properties
+- [Material Symbols](https://fonts.google.com/icons)
+- [Vitest](https://vitest.dev)
+
+## Como executar
+
+Você precisa do Node.js 22.22.3 ou superior na linha 22, 24.15 ou superior na linha 24, ou 26 em diante.
 
 ```bash
-ng serve
+git clone https://github.com/IgorAlanAlbuquerque/AppPix-Frot-end.git
+cd AppPix-Frot-end
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Depois, acesse `http://localhost:4200/`.
 
-## Code scaffolding
+| Comando         | O que faz                            |
+| --------------- | ------------------------------------ |
+| `npm start`     | Inicia o servidor de desenvolvimento |
+| `npm test`      | Executa os testes unitários          |
+| `npm run build` | Gera o build de produção em `dist/`  |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Estrutura
 
-```bash
-ng generate component component-name
+```text
+briefing/   Briefing de marca e especificações do Figma
+imagem/     Layout do extrato exportado do Figma
+modelo/     Tela exportada do Google Stitch (código, design e imagem)
+prompt/     Prompts usados para gerar tokens e componentes
+src/
+  styles.css        Design tokens e estilos globais
+  app/
+    pix-transfer/   Formulário de transferência
+    pix-receipt/    Comprovante
+    pix-history/    Extrato
+    error-modal/    Modal de erro
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
